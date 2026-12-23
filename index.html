@@ -23,13 +23,16 @@ main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:12px}
 main>*,.w{max-width:720px;margin-inline:auto}
 h2{font-size:20px;font-weight:800;line-height:1.2;margin:0 auto;padding:18px 16px 6px}
 .r{display:flex;align-items:center;border-bottom:1px solid var(--line);padding-right:4px}
-.r .p{flex:1;text-align:left;min-height:56px;padding:8px 8px 8px 16px}
+.r .p{flex:1;display:flex;align-items:center;gap:12px;text-align:left;min-height:64px;padding:8px 8px 8px 16px}
+.lg{flex:none;position:relative;width:48px;height:48px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:hsl(var(--h) 45% 32%);color:#fff;font-size:15px;font-weight:800}
+.lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;opacity:0}.lg img.ok{opacity:1}
+.now .lg{width:56px;height:56px;margin-right:12px}.now .lg:empty{display:none}
 .r small{display:block;color:var(--dim);font-size:14px}
 .r .ic{color:var(--dim)}.r .on{color:var(--hotink)}
 .r.cur .p{color:var(--hotink);font-weight:800}
 .msg{padding:28px 16px;color:var(--dim)}
 footer{background:var(--set);color:#fff;padding:14px 0 calc(8px + env(safe-area-inset-bottom));flex:none}
-.now{display:flex;align-items:center;padding:0 8px 0 16px}.now div{flex:1}
+.now{display:flex;align-items:center;padding:0 8px 0 16px}.now>div{flex:1}
 #nm{font-size:24px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 #st{color:#b9dadd;font-size:15px}
 .dial{position:relative;margin-top:8px}
@@ -52,17 +55,20 @@ dialog label{display:block;margin-bottom:12px;font-size:15px}dialog label>*{marg
 <button id="ins" hidden>Install Tuner on this phone</button>
 <nav id="gs" aria-label="Genres"></nav>
 <main id="ls"></main>
-<footer><div class="w"><div class="now"><div><span id="nm">Pick a station</span><span id="st" role="status">Tap any name to listen</span></div><button class="ic" id="nf" aria-label="Favourite this station"></button></div>
+<footer><div class="w"><div class="now"><span id="pic"></span><div><span id="nm">Pick a station</span><span id="st" role="status">Tap any name to listen</span></div><button class="ic" id="nf" aria-label="Favourite this station"></button></div>
 <div class="dial"><div id="dl"></div></div>
 <div class="ctl"><button class="ic" id="sl" aria-label="Sleep timer"><svg id="sli" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.500z"/></svg><span id="slb" hidden></span></button><button class="ic" id="pv" aria-label="Previous station"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zm13 0v14L9 12z"/></svg></button><button class="ic" id="go" aria-label="Play"></button><button class="ic" id="nx" aria-label="Next station"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM5 5l10 7-10 7z"/></svg></button><button class="ic" id="shf" aria-label="Surprise me"><svg viewBox="0 0 24 24"><path d="M17 3l4 4-4 4V8h-2.500l-8 10H3v-2h2.500l8-10H17zM3 6h3.500l2.600 3.200-1.300 1.600L5.500 8H3zm14 7l4 4-4 4v-3h-3.500l-2.600-3.200 1.300-1.600 2.300 2.800H17z"/></svg></button></div></div></footer>
 <dialog id="dg"></dialog><audio id="au"></audio>
-<script src="stations.js"></script>
+<script src="stations.js"></script><script src="logos.js"></script>
 <script>{
 const $=i=>document.getElementById(i),au=$('au'),dg=$('dg');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const load=(k,d)=>{try{return JSON.parse(localStorage['tuner.'+k])??d}catch{return d}},save=(k,v)=>{try{localStorage['tuner.'+k]=JSON.stringify(v)}catch{}};
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-');
 const url=u=>{const r=u.slice(1);switch(u[0]){case'G':return'https://media-ssl.musicradio.com/'+r;case'E':return`https://listen.181fm.com/${r}_128k.mp3`;case'P':return'https://stream.radioparadise.com/'+r;case'B':{const[p,n,k]=r.split('/');return`https://as-hls-ww-live.akamaized.net/pool_${p}/live/ww/${n}/${n}.isml/${n}-audio%3d${k}.norewind.m3u8`}}return u};
+const pics={};if(typeof LOGOS=='string')for(const l of LOGOS.split('\n')){const i=l.indexOf('|');pics[slug(l.slice(0,i))]=l.slice(i+1)}
+const pic=s=>{const u=s.l||pics[s.id]||'',w=s.n.replace(/[^\p{L}\p{N} ]/gu,'').split(' ').filter(Boolean),t=(w.length>1?w[0][0]+w[1][0]:(w[0]||'?').slice(0,2)).toUpperCase();let h=0;for(const c of s.n)h=(h*31+c.charCodeAt(0))%360;return`<span class="lg" style="--h:${h}" aria-hidden="true">${esc(t)}${/^https:/.test(u)?`<img src="${esc(u)}" alt="" loading="lazy" decoding="async">`:''}</span>`};
+document.addEventListener('load',e=>{const i=e.target;if(i.tagName=='IMG')i.naturalWidth<24?i.remove():i.classList.add('ok')},true);document.addEventListener('error',e=>{if(e.target.tagName=='IMG')e.target.remove()},true);
 const base=[];{let g;for(const l of STATIONS.split('\n'))if(l[0]=='#')g=l.slice(1);else{const i=l.indexOf('|'),n=l.slice(0,i);base.push({id:slug(n),n,g,u:url(l.slice(i+1))})}}
 let fav=load('fav',[]),mine=load('mine',[]),moved=load('moved',{}),hid=load('hidden',[]),recent=load('recent',[]),view=load('view','All'),cur=null,queue=[],want=false,tries=0,alt=null,guard,sleepAt=0;
 const all=()=>[...base,...mine].filter(s=>!hid.includes(s.id)).map(s=>({...s,g:moved[s.id]||s.g}));
@@ -70,7 +76,7 @@ const genres=()=>[...new Set(all().map(s=>s.g))];
 const byId=id=>all().find(s=>s.id==id);
 const star=on=>`<svg viewBox="0 0 24 24">${on?'<path d="M12 2.500l2.900 6.200 6.800.8-5 4.600 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.600 6.800-.8z"/>':'<path fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" d="M12 3.500l2.600 5.600 6.100.7-4.500 4.200 1.200 6-5.400-3-5.400 3 1.200-6-4.500-4.200 6.100-.7z"/>'}</svg>`;
 const dots='<svg viewBox="0 0 24 24"><path d="M4 16.500V20h3.500L17.800 9.700l-3.500-3.500zM20.700 6.800a1 1 0 000-1.400l-2.100-2.100a1 1 0 00-1.400 0l-1.700 1.700 3.500 3.500z"/></svg>';
-const row=(s,sub)=>`<div class="r${cur?.id==s.id?' cur':''}" data-id="${esc(s.id)}"><button class="p" data-a="play">${esc(s.n)}${sub?`<small>${esc(s.g)}</small>`:''}</button><button class="ic${fav.includes(s.id)?' on':''}" data-a="fav" aria-pressed="${fav.includes(s.id)}" aria-label="Favourite ${esc(s.n)}">${star(fav.includes(s.id))}</button><button class="ic" data-a="edit" aria-label="Edit ${esc(s.n)}">${dots}</button></div>`;
+const row=(s,sub)=>`<div class="r${cur?.id==s.id?' cur':''}" data-id="${esc(s.id)}"><button class="p" data-a="play">${pic(s)}<span>${esc(s.n)}${sub?`<small>${esc(s.g)}</small>`:''}</span></button><button class="ic${fav.includes(s.id)?' on':''}" data-a="fav" aria-pressed="${fav.includes(s.id)}" aria-label="Favourite ${esc(s.n)}">${star(fav.includes(s.id))}</button><button class="ic" data-a="edit" aria-label="Edit ${esc(s.n)}">${dots}</button></div>`;
 const shown=()=>{const q=$('q').value.trim().toLowerCase(),A=all();if(q)return A.filter(s=>(s.n+' '+s.g).toLowerCase().includes(q));if(view=='Favourites')return fav.map(byId).filter(Boolean);if(view=='Recent')return recent.map(byId).filter(Boolean);return view=='All'?genres().flatMap(g=>A.filter(s=>s.g==g)):A.filter(s=>s.g==view)};
 function draw(){const G=genres();if(!['All','Favourites','Recent',...G].includes(view))view='All';const q=$('q').value.trim(),L=shown();
 $('gs').innerHTML=['All','Favourites','Recent',...G].map(g=>`<button aria-pressed="${!q&&g==view}" data-g="${esc(g)}">${esc(g)}</button>`).join('');
@@ -84,8 +90,8 @@ async function retry(){if(!want)return;clearTimeout(guard);const c=cur;tries++;i
 if(tries==3&&!alt){say('Looking for another address…');try{const r=(await find(c.n)).find(x=>x.u!=c.u&&slug(x.n).startsWith(c.id));if(r)alt=r.u}catch{}if(cur!=c||!want)return}
 if(tries>5){want=false;au.removeAttribute('src');au.load();say('Not broadcasting just now. Try another.');return ui()}
 guard=setTimeout(start,Math.min(tries*1000,4000))}
-function tune(s,q){if(!s)return;cur=s;if(q)queue=q;want=true;tries=0;alt=null;$('nm').textContent=s.n;start();recent=[s.id,...recent.filter(x=>x!=s.id)].slice(0,20);save('recent',recent);save('last',s.id);dial();ui();
-if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:s.n,artist:s.g,album:'Tuner',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}
+function tune(s,q){if(!s)return;cur=s;if(q)queue=q;want=true;tries=0;alt=null;$('nm').textContent=s.n;$('pic').innerHTML=pic(s);start();recent=[s.id,...recent.filter(x=>x!=s.id)].slice(0,20);save('recent',recent);save('last',s.id);dial();ui();
+if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:s.n,artist:s.g,album:'Tuner',artwork:[...(s.l||pics[s.id]?[{src:s.l||pics[s.id]}]:[]),{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}
 function pause(){want=false;clearTimeout(guard);au.pause();say('Paused');ui()}
 function play(){if(!cur)return tune(shown()[0],shown());want=true;tries=0;start();ui()}
 function step(d){if(!queue.length)queue=shown();const i=queue.findIndex(s=>s.id==cur?.id);tune(queue[(i+d+queue.length)%queue.length])}
@@ -97,7 +103,7 @@ addEventListener('online',()=>want&&au.paused&&(tries=0,start()));
 if('mediaSession'in navigator)for(const[k,f]of Object.entries({play,pause,stop:pause,nexttrack:()=>step(1),previoustrack:()=>step(-1)}))try{navigator.mediaSession.setActionHandler(k,f)}catch{}
 function nap(){const l=sleepAt-Date.now(),on=sleepAt>0;$('sli').style.display=on?'none':'';$('slb').hidden=!on;if(!on)return;if(l<=0){sleepAt=0;pause();au.volume=1;say('Sleep timer finished');return nap()}$('slb').textContent=Math.ceil(l/60000)+' min';if(l<15000)au.volume=Math.max(0,l/15000)}
 setInterval(nap,1000);au.addEventListener('timeupdate',nap);
-async function find(t){for(const h of['de1','de2','fi1'])try{const r=await fetch(`https://${h}.api.radio-browser.info/json/stations/search?name=${encodeURIComponent(t)}&hidebroken=true&is_https=true&order=clickcount&reverse=true&limit=40`);if(!r.ok)continue;const seen={};return(await r.json()).map(x=>({n:x.name.trim(),u:x.url_resolved||x.url,c:x.country,t:x.tags})).filter(x=>x.n&&x.u.startsWith('https:')&&!seen[x.u]&&(seen[x.u]=1))}catch{}throw Error('offline')}
+async function find(t){for(const h of['de1','de2','fi1'])try{const r=await fetch(`https://${h}.api.radio-browser.info/json/stations/search?name=${encodeURIComponent(t)}&hidebroken=true&is_https=true&order=clickcount&reverse=true&limit=40`);if(!r.ok)continue;const seen={};return(await r.json()).map(x=>({n:x.name.trim(),u:x.url_resolved||x.url,c:x.country,t:x.tags,l:(x.favicon||'').replace(/^http:/,'https:')})).filter(x=>x.n&&x.u.startsWith('https:')&&!seen[x.u]&&(seen[x.u]=1))}catch{}throw Error('offline')}
 const sheet=h=>{dg.innerHTML=h+'<button class="b" data-x>Close</button>';if(!dg.open)dg.showModal();dg.scrollTop=0};
 const pick=g=>`<label>Genre<select id="fg">${genres().map(x=>`<option${x==g?' selected':''}>${esc(x)}</option>`).join('')}<option value="+">New genre…</option></select></label><label id="ngl" hidden>New genre name<input id="ng" maxlength="40"></label>`;
 const picked=()=>$('fg').value=='+'?$('ng').value.trim():$('fg').value;
@@ -106,12 +112,12 @@ dg.addEventListener('click',e=>{if(e.target==dg||e.target.closest('[data-x]'))dg
 function edit(s){sheet(`<h2>${esc(s.n)}</h2>${pick(s.g)}<button class="b k" id="ok">Save genre</button><button class="b" id="rm">Remove from my list</button>`);
 $('ok').onclick=()=>{const g=picked();if(!g)return $('ng').focus();moved[s.id]=g;save('moved',moved);if(cur?.id==s.id)cur.g=g;dg.close();draw()};
 $('rm').onclick=()=>{if(mine.some(m=>m.id==s.id)){mine=mine.filter(m=>m.id!=s.id);save('mine',mine)}else{hid.push(s.id);save('hidden',hid)}fav=fav.filter(x=>x!=s.id);save('fav',fav);dg.close();draw()}}
-function put(n,u,g){const s={id:'my-'+Date.now().toString(36),n,u,g};mine.push(s);save('mine',mine);draw();return s}
+function put(n,u,g,l){const s={id:'my-'+Date.now().toString(36),n,u,g,l};mine.push(s);save('mine',mine);draw();return s}
 function addForm(x={}){sheet(`<h2>Add a station</h2><label>Name<input id="fn" value="${esc(x.n||'')}"></label><label>Stream address<input id="fu" type="url" inputmode="url" placeholder="https://" value="${esc(x.u||'')}"></label>${pick(view)}<p id="er" role="alert"></p><button class="b k" id="ok">Add station</button>`);
-$('ok').onclick=()=>{const n=$('fn').value.trim(),u=$('fu').value.trim(),g=picked();if(!n||!g)return $('er').textContent='Give it a name and a genre.';if(!/^https:\/\/./.test(u))return $('er').textContent='The address must start with https://';put(n,u,g);dg.close()}}
+$('ok').onclick=()=>{const n=$('fn').value.trim(),u=$('fu').value.trim(),g=picked();if(!n||!g)return $('er').textContent='Give it a name and a genre.';if(!/^https:\/\/./.test(u))return $('er').textContent='The address must start with https://';put(n,u,g,x.l);dg.close()}}
 $('add').onclick=()=>{sheet(`<h2>Find more stations</h2><form id="ff"><input id="fq" type="search" placeholder="Name, such as Radio Tay" aria-label="Station name" value="${esc($('q').value)}"><button class="b k">Search the directory</button></form><div id="fr"></div><button class="b" id="man">Enter an address myself</button>`);
-$('man').onclick=()=>addForm();$('ff').onsubmit=async e=>{e.preventDefault();const t=$('fq').value.trim();if(!t)return;$('fr').innerHTML='<p class="msg">Searching…</p>';let R;try{R=await find(t)}catch{R=null}if(!$('fr'))return;$('fr').innerHTML=!R?'<p class="msg">The directory did not answer. Check your connection and try again.</p>':R.length?R.map((x,i)=>`<div class="r"><button class="p" data-i="${i}">${esc(x.n)}<small>${esc([x.c,x.t.split(',').slice(0,3).join(', ')].filter(Boolean).join(' · '))}</small></button><button class="ic" data-add="${i}" aria-label="Add ${esc(x.n)}"><svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg></button></div>`).join(''):'<p class="msg">No match. Try a shorter name.</p>';
-$('fr').onclick=e=>{const a=e.target.closest('[data-add]'),p=e.target.closest('[data-i]');if(a)addForm(R[a.dataset.add]);else if(p){const x=R[p.dataset.i];tune({id:'try',n:x.n,g:'Preview',u:x.u})}}}};
+$('man').onclick=()=>addForm();$('ff').onsubmit=async e=>{e.preventDefault();const t=$('fq').value.trim();if(!t)return;$('fr').innerHTML='<p class="msg">Searching…</p>';let R;try{R=await find(t)}catch{R=null}if(!$('fr'))return;$('fr').innerHTML=!R?'<p class="msg">The directory did not answer. Check your connection and try again.</p>':R.length?R.map((x,i)=>`<div class="r"><button class="p" data-i="${i}">${pic({id:'',...x})}<span>${esc(x.n)}<small>${esc([x.c,x.t.split(',').slice(0,3).join(', ')].filter(Boolean).join(' · '))}</small></span></button><button class="ic" data-add="${i}" aria-label="Add ${esc(x.n)}"><svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg></button></div>`).join(''):'<p class="msg">No match. Try a shorter name.</p>';
+$('fr').onclick=e=>{const a=e.target.closest('[data-add]'),p=e.target.closest('[data-i]');if(a)addForm(R[a.dataset.add]);else if(p){const x=R[p.dataset.i];tune({id:'try',n:x.n,g:'Preview',u:x.u,l:x.l})}}}};
 $('sl').onclick=()=>{sheet(`<h2>Sleep timer</h2><p>Fades out and stops after:</p>${[15,30,45,60,90].map(m=>`<button class="b" data-m="${m}">${m} minutes</button>`).join('')}${sleepAt?'<button class="b k" data-m="0">Turn timer off</button>':''}`);dg.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{sleepAt=+b.dataset.m?Date.now()+b.dataset.m*60000:0;nap();dg.close()})};
 $('inf').onclick=()=>{sheet(`<h2>Help</h2><h3>Bluetooth speaker</h3><p>Pair the speaker in your phone’s Bluetooth settings. Sound goes to it automatically, and its play and skip buttons work here too.</p><h3>Add to home screen</h3><p>If you opened this from a link in another app, tap ⋮ and choose Open in Chrome first. Then tap the orange Install button, or ⋮ and Add to Home screen.</p><h3>Your list</h3><p>${all().length} stations. Tap the pencil beside one to change its genre or remove it.</p><button class="b" id="ck">Check every station works</button><p id="cr" role="status"></p>${hid.length||Object.keys(moved).length?'<button class="b" id="rs">Restore original stations and genres</button>':''}`);
 if($('rs'))$('rs').onclick=()=>{hid=[];moved={};save('hidden',hid);save('moved',moved);dg.close();draw()};
@@ -124,7 +130,7 @@ $('dl').onclick=e=>{const b=e.target.closest('button');if(b)tune(queue.find(s=>s
 $('q').oninput=()=>{draw();$('ls').scrollTop=0};$('nf').onclick=()=>cur&&flip(cur.id);
 $('go').onclick=()=>want?pause():play();$('nx').onclick=()=>step(1);$('pv').onclick=()=>step(-1);
 $('shf').onclick=()=>{const L=shown();tune(L[Math.floor(Math.random()*L.length)],L)};
-queue=shown();cur=byId(load('last',''))||null;if(cur){$('nm').textContent=cur.n;say('Tap play to listen');if(!queue.some(s=>s.id==cur.id))queue=all().filter(s=>s.g==cur.g)}
+queue=shown();cur=byId(load('last',''))||null;if(cur){$('nm').textContent=cur.n;$('pic').innerHTML=pic(cur);say('Tap play to listen');if(!queue.some(s=>s.id==cur.id))queue=all().filter(s=>s.g==cur.g)}
 draw();dial();addEventListener('load',dial);
 let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('ins').hidden=false});addEventListener('appinstalled',()=>$('ins').hidden=true);
 $('ins').onclick=async()=>{if(!ask)return;const p=ask;ask=null;$('ins').hidden=true;p.prompt()};

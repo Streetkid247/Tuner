@@ -1,6 +1,6 @@
 # Tuner
 
-Internet radio for your phone: 151 stations by genre, with favourites, search, a sleep timer and lock-screen controls.
+Internet radio for your phone: 231 stations by genre, with favourites, search, a sleep timer and lock-screen controls.
 
 ## Install on Android
 
@@ -10,5 +10,6 @@ Internet radio for your phone: 151 stations by genre, with favourites, search, a
 ## Files
 
 - `stations.js` – the station list, one `Name|address` per line under a `#Genre` heading
+- `logos.js` – a picture address for each station
 - `index.html` – the app
 - `sw.js`, `manifest.json`, `icon-*.png` – what makes it installable

@@ -65,6 +65,12 @@ Amor 93.1 New York|https://liveaudio.lamusica.com/NY_WPAT_icy
 Mega 96.3 Los Angeles|https://liveaudio.lamusica.com/LA_KXOL_icy
 Top Salsa Radio|https://radio.dominiserver.com/proxy/topsalsaradio?mp=/stream
 #Spanish language
+LOS40|https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40.mp3
+Cadena SER|https://playerservices.streamtheworld.com/api/livestream-redirect/CADENASER.mp3
+Cadena Dial|https://playerservices.streamtheworld.com/api/livestream-redirect/CADENADIAL.mp3
+Cadena 100|https://cadena100-cope-rrcast.flumotion.com/cope/cadena100.mp3
+Radiolé|https://playerservices.streamtheworld.com/api/livestream-redirect/RADIOLE.mp3
+LOS40 Dance|https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_DANCE.mp3
 LOS40 Classic|https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_CLASSIC.mp3
 LOS40 Colombia|https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_COLOMBIAAAC.aac
 80 Éxitos|https://80sexitos.stream.laut.fm/80sexitos
@@ -89,6 +95,9 @@ Radio U1 Tirol|https://live.u1-radio.at/
 Antenne Tirol|https://frontend.streamonkey.net/anttirol-live
 ORF Radio Tirol|https://orf-live.ors-shoutcast.at/tir-q2a
 Hitradio Ö3|https://orf-live.ors-shoutcast.at/oe3-q2a
+Partyschlager|https://stream.laut.fm/partyschlager
+1A Schlager|https://1a-schlager.radionetz.de/1a-schlager.mp3
+0N Schlager|https://0n-schlager.radionetz.de/0n-schlager.mp3
 Schlagerradio.fm|https://schlager-high.rautemusik.fm/
 Best of Schlager|https://best-of-schlager-high.rautemusik.fm/
 Schlager Oldies|https://schlager-oldies-high.rautemusik.fm/
@@ -145,7 +154,6 @@ Classic Rock Florida|https://streaming.live365.com/a06375
 Kerrang! Radio|https://stream-al.hellorayo.co.uk/kerrang.mp3?direct=true&aw_0_1st.skey=1602676850
 KEXP Seattle|https://kexp.streamguys1.com/kexp160.aac
 Planet Rock|https://stream-mz.hellorayo.co.uk/planetrock.mp3?direct=true&aw_0_1st.skey=1602676850
-Radio Caroline|https://radiocaroline.ice.infomaniak.ch/radiocaroline-128.mp3
 Radio Paradise Rock|Prock-128
 Radio X Classic Rock|GRadioXClassicRockMP3
 Radio X|GRadioXUKMP3
@@ -162,7 +170,7 @@ Heart Dance|GHeartDanceMP3
 House Nation UK|https://streaming.radio.co/s06bd9d805/listen
 KISS Xtra|https://live-bauerkiss.sharp-stream.com/kissfresh.mp3?direct=true&aw_0_1st.skey=1602676850
 KISSTORY|https://live-bauerkiss.sharp-stream.com/kisstory.mp3?direct=true&aw_0_1st.skey=1602676850
-Kool FM|https://stream.rcs.revma.com/3930238mtd3vv/hls.m3u8
+Kool FM|https://admin.stream.rinse.fm/proxy/kool/stream
 Mixadance FM|https://stream.mixadance.fm/mixadance
 Nightride FM|https://stream.nightride.fm/nightride.mp3
 Radio FG|https://radiofg.impek.com/fg
