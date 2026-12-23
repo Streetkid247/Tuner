@@ -68,7 +68,6 @@ Top Salsa Radio|https://radio.dominiserver.com/proxy/topsalsaradio?mp=/stream
 LOS40|https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40.mp3
 Cadena SER|https://playerservices.streamtheworld.com/api/livestream-redirect/CADENASER.mp3
 Cadena Dial|https://playerservices.streamtheworld.com/api/livestream-redirect/CADENADIAL.mp3
-Cadena 100|https://cadena100-cope-rrcast.flumotion.com/cope/cadena100.mp3
 Radiolé|https://playerservices.streamtheworld.com/api/livestream-redirect/RADIOLE.mp3
 LOS40 Dance|https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_DANCE.mp3
 LOS40 Classic|https://playerservices.streamtheworld.com/api/livestream-redirect/LOS40_CLASSIC.mp3

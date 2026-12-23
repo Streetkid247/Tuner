@@ -1,6 +1,6 @@
 # Tuner
 
-Internet radio for your phone: 231 stations by genre, with favourites, search, a sleep timer and lock-screen controls.
+Internet radio for your phone: 230 stations by genre, with favourites, search, a sleep timer and lock-screen controls.
 
 ## Install on Android
 

@@ -51,7 +51,6 @@ Mega 96.3 Los Angeles|https://i.iheart.com/v3/re/assets.streams/6542c38fa019d6dc
 LOS40|https://los40es00.epimg.net/estaticos/recursosgraficos/v1/img/app/los40_192.png
 Cadena SER|https://cadenaser00.epimg.net/favicon.png
 Cadena Dial|https://graph.facebook.com/cadenadial/picture?width=200&height=200
-Cadena 100|https://www.cadena100.es/estaticos/apple-touch-icon-192x192.png
 Radiolé|https://static.mytuner.mobi/media/tvos_radios/hp9JgkDT82.png
 LOS40 Dance|https://los40es00.epimg.net/estaticos/recursosgraficos/v1/img/app/los40_192.png
 LOS40 Classic|https://los40es00.epimg.net/estaticos/recursosgraficos/v1/img/app/los40_192.png
