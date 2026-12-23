@@ -12,7 +12,6 @@ BBC Asian Network|https://www.celsoazevedo.com/files/2026/bbc-asian-network.png
 BBC Radio Humberside|https://www.celsoazevedo.com/files/2026/bbc-radio-humberside.png
 BBC World Service|https://cdn.vox-cdn.com/thumbor/FOKCcOpam5-0m4VfrxvfzMdDK6I=/10x0:610x400/1400x1400/filters:focal(10x0:610x400):format(jpeg)/cdn.vox-cdn.com/assets/958975/bbc_world_service.jpeg
 Hull's 107FM|https://www.celsoazevedo.com/files/2026/hulls-107fm.png
-Nation Radio Hull & East Yorkshire|https://www.celsoazevedo.com/files/2026/nation-radio-london.png
 Capital Yorkshire East|https://cdn-profiles.tunein.com/s241396/images/logod.jpg
 Heart Yorkshire|https://www.celsoazevedo.com/files/2026/heart-yorkshire.png
 0N Jazz|https://www.0nradio.com/logos/0n-jazz_600x600.jpg
@@ -40,7 +39,7 @@ SmoothJazz.com|https://www.google.com/s2/favicons?sz=128&domain=smoothjazz.com
 Splash Jazz|https://www.google.com/s2/favicons?sz=128&domain=splashradio.eu
 TSF Jazz|https://www.google.com/s2/favicons?sz=128&domain=tsfjazz.com
 WBGO Newark|https://www.google.com/s2/favicons?sz=128&domain=wbgo.org
-WWOZ New Orleans|https://www.wwoz.org/listen/player/static/images/wwoz-logo400.png
+WWOZ New Orleans|https://www.google.com/s2/favicons?sz=128&domain=wwoz.org
 Radio Salsa Peru|https://static.mytuner.mobi/media/tvos_radios/594/radio-salsa-peru.de606443.jpg
 Caracas Salsa Romántica|https://zenoimages.s3.us-west-001.backblazeb2.com/0554b123-d7ae-4423-82d8-a969a6f97871/cards/3b6a52c2-0705-4968-8d5e-a43023c4c452
 Latina Stereo Medellín|https://www.google.com/s2/favicons?sz=128&domain=latinastereo.com
@@ -67,11 +66,9 @@ Rock & Pop Buenos Aires|https://fmrockandpop.com/pwa/ios_192x192.png
 Aspen 102.3 Buenos Aires|https://www.google.com/s2/favicons?sz=128&domain=fmaspen.com
 Metro 95.1 Buenos Aires|https://www.google.com/s2/favicons?sz=128&domain=metro951.com
 Caracol Radio (Colombia)|https://cdn-profiles.tunein.com/s175090/images/logod.jpg?t=639039082020000000
-Radioacktiva Bogotá|https://www.google.com/s2/favicons?sz=128&domain=radioacktiva.com
 Photeo Ski, Powder & Après|https://photeo.fm/icons/icon-512.png
 PartyHits Ballermann|https://www.rm.fm/favicon.ico
 Radio Bollerwagen|https://www.ffn.de/fileadmin/ffn.de/musik/streams/bollerwagen.png
-Radio U1 Tirol|https://u1-radio.at/wp-content/uploads/2022/03/u1_favicon512x512-150x150.png
 Antenne Tirol|https://www.antennetirol.at/apple-touch-icon.png
 ORF Radio Tirol|https://www.google.com/s2/favicons?sz=128&domain=tirol.orf.at
 Hitradio Ö3|https://tubestatic.orf.at/mojo/1_3/storyserver//tube/common/images/apple-icons/oe3.png
@@ -133,7 +130,7 @@ Radio Paradise Rock|https://radioparadise.com/apple-touch-icon.png
 Radio X Classic Rock|https://www.radiox.co.uk/assets_v4r/xfm/img/favicon-196x196.png
 Radio X|https://www.radiox.co.uk/assets_v4r/xfm/img/favicon-196x196.png
 Rock Antenne Classic|https://www.rockantenne.de/logos/station-rock-antenne/apple-touch-icon.png
-Rock Antenne Heavy Metal|https://www.rockantenne.de/media/cache/3/version/13/rahh-v1.jpg/fccb3fcb0a2733dd2265a4d6eb6ad375.webp
+Rock Antenne Heavy Metal|https://www.rockantenne.de/logos/station-rock-antenne/apple-touch-icon.png
 Rock Antenne|https://www.rockantenne.de/logos/station-rock-antenne/apple-touch-icon.png
 Virgin Radio Rock 70|https://www.virginradio.it/wp-content/themes/virgin-radio-theme/public/images/VRG-symbol-footer.066739.png
 Afterhours FM|https://www.google.com/s2/favicons?sz=128&domain=ah.fm
@@ -198,7 +195,6 @@ Smooth Country|https://www.smoothradio.com/assets_v4r/smooth/img/favicon-196x196
 KCRW Eclectic 24|https://www.google.com/s2/favicons?sz=128&domain=kcrw.com
 NTS Radio 1|https://www.nts.live/apple-touch-icon.png?v=47re43rrzb
 Radio Italia|https://www.google.com/s2/favicons?sz=128&domain=radioitalia.it
-Radio Nova Paris|https://www.google.com/s2/favicons?sz=128&domain=nova.fr
 Radio Paradise Global|https://radioparadise.com/apple-touch-icon.png
 Radio Paradise|https://radioparadise.com/apple-touch-icon.png
 Resonance FM|https://www.google.com/s2/favicons?sz=128&domain=resonancefm.com
@@ -209,5 +205,4 @@ Bloomberg Radio|https://www.bloombergradio.com/content/plugins/bloomberg-favicon
 LBC News|https://herald.musicradio.com/media/02a3caa1-dacf-47b1-ad54-c10728b66cd9.png
 LBC|https://herald.musicradio.com/media/02a3caa1-dacf-47b1-ad54-c10728b66cd9.png
 RTÉ Radio 1|https://www.google.com/s2/favicons?sz=128&domain=rte.ie
-talkSPORT 2|https://www.google.com/s2/favicons?sz=128&domain=talksport.com
 Times Radio|https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmcsFprqkbGA0cVQaLMAmuvIwoa3qtMDesD-M0mhqt-Q&s`;
