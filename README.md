@@ -4,7 +4,7 @@ Internet radio for your phone: 189 stations by genre, with favourites, search, a
 
 ## Install on Android
 
-1. Open https://streetkid247.github.io/tuner/ in Chrome.
+1. Open https://streetkid247.github.io/Tuner/ in Chrome.
 2. Tap ⋮, then **Add to Home screen**, then **Install**.
 
 ## Files
