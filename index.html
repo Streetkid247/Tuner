@@ -15,6 +15,7 @@ button,input,select{font:inherit;color:inherit}button{background:none;border:0;c
 .ic{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;flex:none;padding:0}
 header{display:flex;gap:4px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 8px 4px 16px}
 input,select{width:100%;height:46px;border:0;border-radius:23px;background:var(--soft);padding:0 18px;font-size:16px}
+#ins{margin:4px 16px;min-height:48px;border-radius:24px;background:var(--hot);color:#26100a;font-weight:800;flex:none}#ins[hidden]{display:none}
 nav{display:flex;gap:8px;overflow-x:auto;padding:6px 16px 10px;scrollbar-width:none;flex:none}
 nav button{flex:none;height:44px;padding:0 16px;border-radius:22px;background:var(--soft);white-space:nowrap}
 nav [aria-pressed=true]{background:var(--set);color:#fff;font-weight:700}
@@ -48,6 +49,7 @@ dialog label{display:block;margin-bottom:12px;font-size:15px}dialog label>*{marg
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style></head><body>
 <header><input id="q" type="search" placeholder="Find a station" aria-label="Find a station"><button class="ic" id="add" aria-label="Add a station"><svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg></button><button class="ic" id="inf" aria-label="Help and settings"><svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 100-4 2 2 0 000 4zm0 2a2 2 0 100 4 2 2 0 000-4zm0 6a2 2 0 100 4 2 2 0 000-4z"/></svg></button></header>
+<button id="ins" hidden>Install Tuner on this phone</button>
 <nav id="gs" aria-label="Genres"></nav>
 <main id="ls"></main>
 <footer><div class="w"><div class="now"><div><span id="nm">Pick a station</span><span id="st" role="status">Tap any name to listen</span></div><button class="ic" id="nf" aria-label="Favourite this station"></button></div>
@@ -111,7 +113,7 @@ $('add').onclick=()=>{sheet(`<h2>Find more stations</h2><form id="ff"><input id=
 $('man').onclick=()=>addForm();$('ff').onsubmit=async e=>{e.preventDefault();const t=$('fq').value.trim();if(!t)return;$('fr').innerHTML='<p class="msg">Searching…</p>';let R;try{R=await find(t)}catch{R=null}if(!$('fr'))return;$('fr').innerHTML=!R?'<p class="msg">The directory did not answer. Check your connection and try again.</p>':R.length?R.map((x,i)=>`<div class="r"><button class="p" data-i="${i}">${esc(x.n)}<small>${esc([x.c,x.t.split(',').slice(0,3).join(', ')].filter(Boolean).join(' · '))}</small></button><button class="ic" data-add="${i}" aria-label="Add ${esc(x.n)}"><svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg></button></div>`).join(''):'<p class="msg">No match. Try a shorter name.</p>';
 $('fr').onclick=e=>{const a=e.target.closest('[data-add]'),p=e.target.closest('[data-i]');if(a)addForm(R[a.dataset.add]);else if(p){const x=R[p.dataset.i];tune({id:'try',n:x.n,g:'Preview',u:x.u})}}}};
 $('sl').onclick=()=>{sheet(`<h2>Sleep timer</h2><p>Fades out and stops after:</p>${[15,30,45,60,90].map(m=>`<button class="b" data-m="${m}">${m} minutes</button>`).join('')}${sleepAt?'<button class="b k" data-m="0">Turn timer off</button>':''}`);dg.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{sleepAt=+b.dataset.m?Date.now()+b.dataset.m*60000:0;nap();dg.close()})};
-$('inf').onclick=()=>{sheet(`<h2>Help</h2><h3>Bluetooth speaker</h3><p>Pair the speaker in your phone’s Bluetooth settings. Sound goes to it automatically, and its play and skip buttons work here too.</p><h3>Add to home screen</h3><p>In Chrome, open the ⋮ menu, tap Add to Home screen, then Install.</p><h3>Your list</h3><p>${all().length} stations. Tap the pencil beside one to change its genre or remove it.</p><button class="b" id="ck">Check every station works</button><p id="cr" role="status"></p>${hid.length||Object.keys(moved).length?'<button class="b" id="rs">Restore original stations and genres</button>':''}`);
+$('inf').onclick=()=>{sheet(`<h2>Help</h2><h3>Bluetooth speaker</h3><p>Pair the speaker in your phone’s Bluetooth settings. Sound goes to it automatically, and its play and skip buttons work here too.</p><h3>Add to home screen</h3><p>If you opened this from a link in another app, tap ⋮ and choose Open in Chrome first. Then tap the orange Install button, or ⋮ and Add to Home screen.</p><h3>Your list</h3><p>${all().length} stations. Tap the pencil beside one to change its genre or remove it.</p><button class="b" id="ck">Check every station works</button><p id="cr" role="status"></p>${hid.length||Object.keys(moved).length?'<button class="b" id="rs">Restore original stations and genres</button>':''}`);
 if($('rs'))$('rs').onclick=()=>{hid=[];moved={};save('hidden',hid);save('moved',moved);dg.close();draw()};
 $('ck').onclick=async()=>{$('ck').disabled=true;const J=all(),T=J.length,bad=[];let n=0;const t=u=>new Promise(r=>{const a=new Audio(),f=x=>{clearTimeout(k);a.oncanplay=a.onerror=null;a.removeAttribute('src');a.load();r(x)},k=setTimeout(()=>f(0),12000);a.muted=true;a.preload='auto';a.oncanplay=()=>f(1);a.onerror=()=>f(0);a.src=u});
 await Promise.all([1,2,3,4,5,6].map(async()=>{let s;while(s=J.shift()){if(!await t(s.u)&&!await t(s.u))bad.push(s.n);n++;if($('cr'))$('cr').textContent=`Checked ${n} of ${T}`}}));if($('cr'))$('cr').textContent=`${T-bad.length} of ${T} working.`+(bad.length?' No answer from: '+bad.join(', '):'')}};
@@ -124,5 +126,7 @@ $('go').onclick=()=>want?pause():play();$('nx').onclick=()=>step(1);$('pv').oncl
 $('shf').onclick=()=>{const L=shown();tune(L[Math.floor(Math.random()*L.length)],L)};
 queue=shown();cur=byId(load('last',''))||null;if(cur){$('nm').textContent=cur.n;say('Tap play to listen');if(!queue.some(s=>s.id==cur.id))queue=all().filter(s=>s.g==cur.g)}
 draw();dial();addEventListener('load',dial);
+let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('ins').hidden=false});addEventListener('appinstalled',()=>$('ins').hidden=true);
+$('ins').onclick=async()=>{if(!ask)return;const p=ask;ask=null;$('ins').hidden=true;p.prompt()};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }</script></body></html>
