@@ -1,2 +1,14 @@
 # Tuner
-Internet radio
+
+Internet radio for your phone: 189 stations by genre, with favourites, search, a sleep timer and lock-screen controls.
+
+## Install on Android
+
+1. Open the GitHub Pages address in Chrome.
+2. Tap ⋮, then **Add to Home screen**, then **Install**.
+
+## Files
+
+- `stations.js` – the station list, one `Name|address` per line under a `#Genre` heading
+- `index.html` – the app
+- `sw.js`, `manifest.json`, `icon-*.png` – what makes it installable
