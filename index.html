@@ -60,7 +60,7 @@ const $=i=>document.getElementById(i),au=$('au'),dg=$('dg');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const load=(k,d)=>{try{return JSON.parse(localStorage['tuner.'+k])??d}catch{return d}},save=(k,v)=>{try{localStorage['tuner.'+k]=JSON.stringify(v)}catch{}};
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-');
-const url=u=>{const r=u.slice(1);switch(u[0]){case'G':return'https://media-ssl.musicradio.com/'+r;case'S':return`https://ice1.somafm.com/${r}-128-mp3`;case'E':return`https://listen.181fm.com/${r}_128k.mp3`;case'P':return'https://stream.radioparadise.com/'+r;case'B':{const[p,n,k]=r.split('/');return`https://as-hls-ww-live.akamaized.net/pool_${p}/live/ww/${n}/${n}.isml/${n}-audio%3d${k}.norewind.m3u8`}}return u};
+const url=u=>{const r=u.slice(1);switch(u[0]){case'G':return'https://media-ssl.musicradio.com/'+r;case'E':return`https://listen.181fm.com/${r}_128k.mp3`;case'P':return'https://stream.radioparadise.com/'+r;case'B':{const[p,n,k]=r.split('/');return`https://as-hls-ww-live.akamaized.net/pool_${p}/live/ww/${n}/${n}.isml/${n}-audio%3d${k}.norewind.m3u8`}}return u};
 const base=[];{let g;for(const l of STATIONS.split('\n'))if(l[0]=='#')g=l.slice(1);else{const i=l.indexOf('|'),n=l.slice(0,i);base.push({id:slug(n),n,g,u:url(l.slice(i+1))})}}
 let fav=load('fav',[]),mine=load('mine',[]),moved=load('moved',{}),hid=load('hidden',[]),recent=load('recent',[]),view=load('view','All'),cur=null,queue=[],want=false,tries=0,alt=null,guard,sleepAt=0;
 const all=()=>[...base,...mine].filter(s=>!hid.includes(s.id)).map(s=>({...s,g:moved[s.id]||s.g}));

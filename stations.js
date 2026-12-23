@@ -1,4 +1,4 @@
-// One line per station: name|address. Shortcuts: G Global, S SomaFM, E 181.fm, P Radio Paradise, B BBC (pool/name/rate)
+// One line per station: name|address. Shortcuts: G Global, E 181.fm, P Radio Paradise, B BBC (pool/name/rate)
 const STATIONS = `#BBC
 BBC Radio 1|B01505109/bbc_radio_one/320000
 BBC Radio 1Xtra|B92079267/bbc_1xtra/320000
@@ -49,8 +49,6 @@ Smooth 70s|GSmooth70sMP3
 Smooth 80s|GSmooth80sMP3
 Radio X 90s|GRadioX90sMP3
 Radio X 00s|GRadioX00sMP3
-SomaFM Left Coast 70s|Sseventies
-SomaFM Underground 80s|Su80s
 181.fm Awesome 80s|E181-awesome80s
 181.fm Star 90s|E181-star90s
 181.fm Great Oldies|E181-greatoldies
@@ -67,18 +65,8 @@ Radio X Classic Rock|GRadioXClassicRockMP3
 Rock Antenne|https://stream.rockantenne.de/rockantenne/stream/mp3
 Rock Antenne Classic|https://stream.rockantenne.de/classic-perlen/stream/mp3
 Rock Antenne Heavy Metal|https://stream.rockantenne.de/heavy-metal/stream/aacp
-SomaFM Metal Detector|Smetal
-SomaFM Doomed|Sdoomed
 Virgin Radio Rock 70|https://icy.unitedradio.it/VirginRock70.mp3
 181.fm The Eagle|E181-eagle
-#Indie & alternative
-SomaFM Indie Pop Rocks|Sindiepop
-SomaFM PopTron|Spoptron
-SomaFM Digitalis|Sdigitalis
-SomaFM Covers|Scovers
-SomaFM Black Rock FM|Sbrfm
-The Current|https://current.stream.publicradio.org/current.mp3
-KCRW Eclectic 24|https://streams.kcrw.com/e24_mp3
 #Dance & electronic
 Afterhours FM|https://us.ah.fm/live
 Capital Dance|https://icecast.thisisdax.com/CapitalDanceMP3
@@ -93,12 +81,6 @@ Mixadance FM|https://stream.mixadance.fm/mixadance
 Nightride FM|https://stream.nightride.fm/nightride.mp3
 Radio FG|https://radiofg.impek.com/fg
 Rinse FM|https://admin.stream.rinse.fm/proxy/rinse_uk/stream
-SomaFM Beat Blender|Sbeatblender
-SomaFM cliqhop|Scliqhop
-SomaFM DEF CON|Sdefcon
-SomaFM Dub Step Beyond|Sdubstep
-SomaFM The Trip|Sthetrip
-SomaFM Vaporwaves|Svaporwaves
 Technolovers Melodic House|https://stream.technolovers.fm/melodic-house-techno
 #Chill & ambient
 Ambient Sleeping Pill|https://radio.stereoscenic.com/asp-h
@@ -112,15 +94,6 @@ Radio Paradise Mellow|Pmellow-128
 Radio Paradise Serenity|Pserenity
 Smooth Chill|GChillMP3
 Smooth Relax|GSmoothRelaxMP3
-SomaFM Deep Space One|Sdeepspaceone
-SomaFM Drone Zone|Sdronezone
-SomaFM Fluid|Sfluid
-SomaFM Groove Salad|Sgroovesalad
-SomaFM Groove Salad Classic|Sgsclassic
-SomaFM Lush|Slush
-SomaFM Space Station Soma|Sspacestation
-SomaFM Synphaera|Ssynphaera
-SomaFM The Dark Zone|Sdarkzone
 181.fm The Breeze|E181-breeze
 #Classical
 ABC Classic|https://streaming.abc-cdn.net.au/audio/hls/classicfmnsw.m3u8?source=web
@@ -140,10 +113,6 @@ Jazz Radio Blues|https://jazzradio.ice.infomaniak.ch/jazzradio-high.aac
 Jazz24|https://knkx-live-a.edge.audiocdn.com/6285_256k
 Radio Swiss Jazz|https://stream.srg-ssr.ch/m/rsj/mp3_128
 Smooth Jazz Florida|https://streaming.live365.com/a57422
-SomaFM Bossa Beyond|Sbossa
-SomaFM Secret Agent|Ssecretagent
-SomaFM Sonic Universe|Ssonicuniverse
-SomaFM Illinois Street Lounge|Sillstreet
 TSF Jazz|https://tsfjazz.ice.infomaniak.ch/tsfjazz-high.mp3
 WBGO Newark|https://ais-sa8.cdnstream1.com/3629_128.mp3
 WWOZ New Orleans|https://wwoz-sc.streamguys1.com/wwozhd2-hi
@@ -154,7 +123,6 @@ Mi-Soul|https://listen-misoul.sharp-stream.com/462_mi_soul_128_mp3
 Radio Meuh|https://radiomeuh2.ice.infomaniak.ch/radiomeuh2-128.mp3
 Smooth Soul|GSmoothSoulMP3
 Solar Radio|https://msmn2.co/proxy/mp3high11/stream
-SomaFM Seven Inch Soul|S7soul
 Soul Radio|https://listen.soulradio.eu/eu
 Starpoint Radio|https://stream2.hippynet.co.uk/stream/starpointradiohigh
 181.fm Soul|E181-soul
@@ -168,7 +136,6 @@ Power 106 Los Angeles|https://14943.live.streamtheworld.com/KPWRAAC.aac
 #Reggae & ska
 Joint Radio Reggae|https://jointil.com/stream-reggae
 Mountain Reggae Radio|https://mountainreggaeradio.stream.laut.fm/mountainreggaeradio
-SomaFM Heavyweight Reggae|Sreggae
 Tonic Ska Radio|https://eu10.fastcast4u.com/tonicska
 VDub Radio|https://s2.radio.co/s6fb3318ac/listen
 181.fm Reggae Roots|E181-reggae
@@ -176,13 +143,12 @@ VDub Radio|https://s2.radio.co/s6fb3318ac/listen
 Celtic Music Radio|https://uksoutha.streaming.broadcast.radio/celtic
 Folk Alley|https://freshgrass.streamguys1.com/folkalley-128mp3
 Smooth Country|https://media-ice.musicradio.com/SmoothCountryMP3
-SomaFM Boot Liquor|Sbootliquor
-SomaFM Folk Forward|Sfolkfwd
-SomaFM ThistleRadio|Sthistle
 181.fm Highway 181|E181-highway
 181.fm Kickin' Country|E181-kickincountry
 181.fm 90s Country|E181-90scountry
 #World & eclectic
+The Current|https://current.stream.publicradio.org/current.mp3
+KCRW Eclectic 24|https://streams.kcrw.com/e24_mp3
 NTS Radio 1|https://stream-relay-geo.ntslive.net/stream
 Radio Italia|https://radioitaliasmi.akamaized.net/hls/live/2093120/RISMI/master.m3u8
 Radio Nova Paris|https://25453.live.streamtheworld.com/RADIO_NOVAAAC_H.aac
@@ -190,8 +156,6 @@ Radio Paradise|Pmp3-192
 Radio Paradise Global|Pglobal-128
 Resonance FM|https://stream.resonance.fm/resonance
 RTÉ Raidió na Gaeltachta|https://25553.live.streamtheworld.com/RTE_RAIDIO_NA_GAELTACHTA.mp3
-SomaFM Suburbs of Goa|Ssuburbsofgoa
-SomaFM Tiki Time|Stikitime
 Top Salsa Radio|https://radio.dominiserver.com/proxy/topsalsaradio?mp=/stream
 Worldwide FM|https://worldwide-fm.radiocult.fm/stream
 #News & talk
@@ -200,8 +164,4 @@ LBC|GLBCUKMP3
 LBC News|GLBCNewsUK
 RTÉ Radio 1|https://liveaudio.rte.ie/hls-radio/radio1/chunklist.m3u8
 talkSPORT 2|https://talksport.live.stream.broadcasting.news/stream2
-Times Radio|https://timesradio.wireless.radio/stream
-WNYC New York|https://fm939.wnyc.org/wnycfm
-#Christmas
-SomaFM Christmas Lounge|Schristmas
-SomaFM Xmas in Frisko|Sxmasinfrisko`;
+Times Radio|https://timesradio.wireless.radio/stream`;
