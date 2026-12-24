@@ -172,13 +172,14 @@ close(){this.dead=true;this.ac.abort();this.c=[]}}
 // Stations send audio a little early, so a recording runs up to the point being heard live, not the last byte received.
 const upTo=r=>r.toEnd?r.tp.end:Math.max(r.from,r.tp.end-r.tp.lead*r.tp.rate),recSecs=r=>(upTo(r)-r.from)/r.tp.rate;
 const heard=()=>dk?dk.from+au.currentTime*(dk.rate||dk.tp.rate):0;
-const behind=()=>{if(!dk||dk.wait&&dk.live)return 0;const b=(dk.tp.end-heard())/dk.tp.rate-dk.tp.lead;return b>5?b:0};
+const behind=()=>{if(!dk||dk.live)return 0;const b=(dk.tp.end-heard())/dk.tp.rate-dk.tp.lead;return b>5?b:0};
 function letGo(){clearTimeout(idle);if(opening&&opening!=rec?.tp)opening.close();opening=null;if(!dk)return;const d=dk;dk=null;d.dead=true;if(rec?.tp!=d.tp)d.tp.close();au.removeAttribute('src');au.load();URL.revokeObjectURL(d.url)}
 function deck(tp,from,isLive){const o=dk,d=dk={tp,from,at:from,app:0,rate:0,live:isLive,wait:true,ms:new MS()};if(o){o.dead=true}d.url=URL.createObjectURL(d.ms);au.src=d.url;if(o)URL.revokeObjectURL(o.url);
 d.ms.addEventListener('sourceopen',()=>{if(d.dead)return;try{d.sb=d.ms.addSourceBuffer(tp.type)}catch{return tapeFail()}d.sb.addEventListener('updateend',pump);pump()},{once:true})}
 function pump(){const d=dk;if(!d||d.dead||!d.sb||d.sb.updating||d.ms.readyState!='open')return;const B=d.sb.buffered,n=B.length,end=n?B.end(n-1):0,t=au.currentTime;
 if(end>1){d.rate=d.app/end;if(end>8||!d.tp.known){d.tp.rate=d.rate;d.tp.known=1}}
-if(d.wait&&want&&end-t>=2){d.wait=false;if(d.live)d.tp.lead=Math.max(2,(d.tp.end-d.from)/d.tp.rate);go()}
+if(d.wait&&want&&end-t>=2){d.wait=false;go()}
+if(d.live&&!d.wait&&t>0)d.tp.lead=Math.max(1,(d.tp.end-heard())/d.tp.rate);
 if(n&&t-B.start(0)>120){d.sb.remove(0,t-60);return}
 if(end-t>40)return;if(d.at<d.tp.start){d.from+=d.tp.start-d.at;d.at=d.tp.start}
 const b=d.tp.read(d.at,65536);if(!b.length)return;try{d.sb.appendBuffer(b);d.at+=b.length;d.app+=b.length}catch(e){if(e.name=='QuotaExceededError'&&t>6)d.sb.remove(0,t-5);else if(e.name!='QuotaExceededError')tapeFail()}}
@@ -188,10 +189,10 @@ async function tapeStart(){const c=cur,tp=opening=new Tape(c.u);guard=setTimeout
 if(opening!=tp||cur!=c||!want){tp.close();return}opening=null;deck(tp,0,true);ui()}
 function start(){clearTimeout(guard);if(cur.rec)return recPlay(cur.rec);say(tries?'Reconnecting…':'Tuning in…');au.volume=1;if(onair)return castLoad();letGo();if(!tries&&!alt&&tapeable(cur))return tapeStart();au.src=alt||cur.u;go();guard=setTimeout(retry,15000)}
 function skip(s){if(cur?.rec){if(isFinite(au.duration))au.currentTime=Math.min(Math.max(0,au.currentTime+s),au.duration-1);return clock()}
-if(!dk||onair)return toast('This station can only be played live.');if(s>0&&behind()<=s+2)return toLive();
+if(!dk||onair)return toast('This station can only be played live.');if(s>0&&behind()<=s+2)return toLive();dk.live=false;
 const tp=dk.tp,T=au.currentTime+s,B=dk.sb?.buffered;if(B?.length&&T>=B.start(0)+.3&&T<B.end(B.length-1)-1)au.currentTime=T;
 else{const to=heard()+s*tp.rate;if(to<tp.start)toast('That’s as far back as it goes.');deck(tp,Math.max(tp.start,to))}if(!want)play();clock()}
-function toLive(){if(!dk||!behind()&&want)return;const tp=dk.tp;want=true;if(tp.dead)start();else deck(tp,Math.max(tp.start,tp.end-Math.max(tp.lead,3)*tp.rate));ui()}
+function toLive(){if(!dk||!behind()&&want)return;const tp=dk.tp;want=true;if(tp.dead)start();else deck(tp,Math.max(tp.start,tp.end-Math.max(tp.lead,3)*tp.rate),true);ui()}
 // ---- Recordings are saved on the phone every few seconds, so a crash loses very little.
 let dbp;const db=()=>dbp??=new Promise((r,j)=>{const q=indexedDB.open('tuner',1);q.onupgradeneeded=()=>{q.result.createObjectStore('recs',{keyPath:'id'});q.result.createObjectStore('parts',{keyPath:['r','n']})};q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)});
 const tx=async(mode,fn)=>{const d=await db();return new Promise((r,j)=>{const t=d.transaction(['recs','parts'],mode),q=fn(t.objectStore('recs'),t.objectStore('parts'));t.oncomplete=()=>r(q?.result);t.onerror=t.onabort=()=>j(t.error)})};
@@ -246,7 +247,7 @@ if(tries>5){want=false;au.removeAttribute('src');au.load();say('Not broadcasting
 guard=setTimeout(start,Math.min(tries*1000,4000))}
 function tune(s,q){if(!s)return;cur=s;if(q)queue=q;if(s.rec&&onair)return toast('Recordings play on this phone. Disconnect the Chromecast first.');want=true;tries=0;alt=null;clearTimeout(guard);clearTimeout(songT);songT=0;song='';songFail=0;$('nm').textContent=s.n;$('pic').innerHTML=pic(s);start();if(!s.rec){recent=[s.id,...recent.filter(x=>x!=s.id)].slice(0,20);save('recent',recent);save('last',s.id)}dial();ui();card()}
 // Paused live radio keeps filling the tape for a while, so play carries on from the same spot.
-function halt(){want=false;clearTimeout(guard);clearTimeout(idle);if(dk)idle=setTimeout(()=>{if(want)return;letGo();clearTimeout(songT);songT=0;ui()},(navigator.connection?.type=='cellular'?10:30)*60000);else{clearTimeout(songT);songT=0}say('Paused');ui()}
+function halt(){want=false;clearTimeout(guard);clearTimeout(idle);if(dk)dk.live=false,idle=setTimeout(()=>{if(want)return;letGo();clearTimeout(songT);songT=0;ui()},(navigator.connection?.type=='cellular'?10:30)*60000);else{clearTimeout(songT);songT=0}say('Paused');ui()}
 function pause(){if(opening)letGo();if(onair)try{const m=cast.framework.CastContext.getInstance().getCurrentSession().getMediaSession();m?.stop(new chrome.cast.media.StopRequest(),()=>{},()=>{})}catch{}halt();au.pause()}
 function play(){if(!cur)return tune(shown()[0],shown());want=true;tries=0;clearTimeout(idle);if(dk&&!dk.tp.dead||cur.rec&&au.src&&!au.error){if(dk?.wait)pump();else go();ui();return}start();ui()}
 function step(d){if(!queue.length)queue=shown();const i=queue.findIndex(s=>s.id==cur?.id);tune(queue[(i+d+queue.length)%queue.length])}
