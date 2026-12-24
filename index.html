@@ -175,6 +175,7 @@ $('go').onclick=()=>want?pause():play();$('nx').onclick=()=>step(1);$('pv').oncl
 $('shf').onclick=()=>{const L=shown();tune(L[Math.floor(Math.random()*L.length)],L)};
 queue=shown();cur=byId(load('last',''))||null;if(cur){$('nm').textContent=cur.n;$('pic').innerHTML=pic(cur);say('Tap play to listen');if(!queue.some(s=>s.id==cur.id))queue=all().filter(s=>s.g==cur.g)}
 draw();dial();addEventListener('load',dial);
+const chip=()=>{const c=$('gs').querySelector('[aria-pressed=true]');if(c)$('gs').scrollLeft=c.offsetLeft-$('gs').clientWidth/2+c.offsetWidth/2};chip();addEventListener('load',chip);
 let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('ins').hidden=false});addEventListener('appinstalled',()=>$('ins').hidden=true);
 $('ins').onclick=async()=>{if(!ask)return;const p=ask;ask=null;$('ins').hidden=true;p.prompt()};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
