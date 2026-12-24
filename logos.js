@@ -204,4 +204,36 @@ Bloomberg Radio|https://www.bloombergradio.com/content/plugins/bloomberg-favicon
 LBC News|https://herald.musicradio.com/media/02a3caa1-dacf-47b1-ad54-c10728b66cd9.png
 LBC|https://herald.musicradio.com/media/02a3caa1-dacf-47b1-ad54-c10728b66cd9.png
 RTÉ Radio 1|https://www.google.com/s2/favicons?sz=128&domain=rte.ie
-Times Radio|https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmcsFprqkbGA0cVQaLMAmuvIwoa3qtMDesD-M0mhqt-Q&s`;
+Times Radio|https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmcsFprqkbGA0cVQaLMAmuvIwoa3qtMDesD-M0mhqt-Q&s
+1BTN Brighton|https://www.google.com/s2/favicons?sz=128&domain=1btn.fm
+Afro House|https://i.ibb.co/gbM5ns1q/Afro-House.png
+Chillhouse Live|https://chillhouse-live.com/chillhouse-radio-logo.png
+Deep Mix Radio|https://www.google.com/s2/favicons?sz=128&domain=deepmix.net
+FG Defected|https://medias.lesindesradios.fr/t:app(web)/t:r(KPTR1PsNbN)/fit-in/300x2000/filters:format(webp)/radios/radiofg/radiostream/6io6o5ta7u/vignette_FB4xB2Ld6l.jpeg
+Graba Radio Ibiza|https://cdn-profiles.tunein.com/s269847/images/logod.jpg
+Ibiza.fm|https://ibiza.fm/img/logo_ibizadotfm_directory.png
+Ibiza X Radio|https://www.google.com/s2/favicons?sz=128&domain=ibizaxradio.com
+NTS 4 To The Floor|https://www.nts.live/apple-touch-icon.png?v=47re43rrzb
+Pescobar Radio|https://image.radioking.io/radios/701141/logo/6451afd2-e9e2-4738-a826-eea1b1ba0585.jpeg
+PlayFM Dublin|https://www.google.com/s2/favicons?sz=128&domain=playfmdublin.com
+RauteMusik House|https://www.rm.fm/favicon.ico
+Technolovers Deep House|https://i.ibb.co/Y7PzyGxb/Deep-House-TL.png
+Technolovers Electro House|https://i.ibb.co/B4R6kNj/Electrohouse-tl.jpg
+United Music Progressive House|https://static2.mytuner.mobi/media/tvos_radios/413/-067-united-music-progressive-house.11ddb2c2.png
+We Get Lifted Radio|https://www.google.com/s2/favicons?sz=128&domain=wegetliftedradio.com
+Dub Ninja|https://dub.ninja/icon-512.png
+EILO Hard Techno|https://www.google.com/s2/favicons?sz=128&domain=eilo.org
+FG Mix Melodic|https://bocir-medias-prod.s3.fr-par.scw.cloud/radios/radiofg/radiostream/zXBoAmpxqQ/vignette_a9k4pImrvy.jpeg
+FG Underground|https://www.lawebradio.com/news/wp-content/uploads/2017/10/ima2-fgradio-undrgrnd-102017.jpg
+FluxFM Techno Underground|https://fluxmusic.cdn.radiosphere.io/images/84bd1f17-aec2-451f-bb1b-55bf741b95cb?type=medium
+Hypertechno|https://i.ibb.co/JRb5Cj0K/Hypertechno.png
+NTS Labyrinth|https://www.nts.live/apple-touch-icon.png?v=47re43rrzb
+RauteMusik Techno|https://www.rm.fm/favicon.ico
+re:union Radio|https://reunion-radio.com/app-icons/icon-512.png
+ROminimal Radio|https://rominimal.club/images/logo.png
+TechnoBase.FM|https://cdn.onlineradiobox.com/img/l/0/32040.v12.png
+Technolovers Minimal|https://i.ibb.co/LncDTYz/MINIMAL-TL.jpg
+Technolovers Rave|https://i.ibb.co/Qj64JNTn/Technolovers-vorlage-2500px-2027.png
+Technolovers Techno|https://i.ibb.co/ScwBQ49/TECHNO-TL.jpg
+The Void|https://thevoidrad.io/favicon.ico
+UZIC Techno Minimal|https://www.google.com/s2/favicons?sz=128&domain=uzic.ch`;

@@ -34,7 +34,14 @@ h2{font-size:20px;font-weight:800;line-height:1.2;margin:0 auto;padding:18px 16p
 footer{background:var(--set);color:#fff;padding:14px 0 calc(8px + env(safe-area-inset-bottom));flex:none}
 .now{display:flex;align-items:center;padding:0 8px 0 16px}.now>div{flex:1}
 #nm{font-size:24px;font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-#st{color:#b9dadd;font-size:15px}
+#st{color:#b9dadd;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#st.song{color:#fff;font-weight:700}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:8px 16px 4px}
+.big button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px 10px;border-radius:16px;background:var(--soft);font-size:14px;font-weight:700;line-height:1.2;min-height:128px}
+.big .lg{width:72px;height:72px;border-radius:14px;font-size:22px}
+.big button.cur{background:var(--set);color:#fff}
+.tip{color:var(--dim);font-size:15px;padding:8px 16px}
+.grip{touch-action:none;cursor:grab}.r.drag{background:var(--soft);position:relative;z-index:1}
 .dial{position:relative;margin-top:8px}
 .dial::after{content:"";position:absolute;left:50%;top:0;height:34px;width:3px;margin-left:-1.5px;background:var(--hot);border-radius:2px;pointer-events:none}
 #dl{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 calc(50% - 48px)}
@@ -76,29 +83,53 @@ const genres=()=>[...new Set(all().map(s=>s.g))];
 const byId=id=>all().find(s=>s.id==id);
 const star=on=>`<svg viewBox="0 0 24 24">${on?'<path d="M12 2.500l2.900 6.200 6.800.8-5 4.600 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.600 6.800-.8z"/>':'<path fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" d="M12 3.500l2.600 5.600 6.100.7-4.500 4.200 1.200 6-5.400-3-5.400 3 1.200-6-4.500-4.200 6.100-.7z"/>'}</svg>`;
 const dots='<svg viewBox="0 0 24 24"><path d="M4 16.500V20h3.500L17.800 9.700l-3.500-3.500zM20.700 6.800a1 1 0 000-1.400l-2.100-2.100a1 1 0 00-1.400 0l-1.700 1.700 3.500 3.500z"/></svg>';
-const row=(s,sub)=>`<div class="r${cur?.id==s.id?' cur':''}" data-id="${esc(s.id)}"><button class="p" data-a="play">${pic(s)}<span>${esc(s.n)}${sub?`<small>${esc(s.g)}</small>`:''}</span></button><button class="ic${fav.includes(s.id)?' on':''}" data-a="fav" aria-pressed="${fav.includes(s.id)}" aria-label="Favourite ${esc(s.n)}">${star(fav.includes(s.id))}</button><button class="ic" data-a="edit" aria-label="Edit ${esc(s.n)}">${dots}</button></div>`;
-const shown=()=>{const q=$('q').value.trim().toLowerCase(),A=all();if(q)return A.filter(s=>(s.n+' '+s.g).toLowerCase().includes(q));if(view=='Favourites')return fav.map(byId).filter(Boolean);if(view=='Recent')return recent.map(byId).filter(Boolean);return view=='All'?genres().flatMap(g=>A.filter(s=>s.g==g)):A.filter(s=>s.g==view)};
+const TOP=6,grip='<svg viewBox="0 0 24 24"><path d="M4 7h16v2H4zm0 4h16v2H4zm0 4h16v2H4z"/></svg>';
+const row=(s,sub,mv)=>`<div class="r${cur?.id==s.id?' cur':''}" data-id="${esc(s.id)}"><button class="p" data-a="play">${pic(s)}<span>${esc(s.n)}${sub?`<small>${esc(s.g)}</small>`:''}</span></button><button class="ic${fav.includes(s.id)?' on':''}" data-a="fav" aria-pressed="${fav.includes(s.id)}" aria-label="Favourite ${esc(s.n)}">${star(fav.includes(s.id))}</button>${mv?`<button class="ic grip" data-a="grip" aria-label="Move ${esc(s.n)}. Drag, or use the up and down arrow keys">${grip}</button>`:`<button class="ic" data-a="edit" aria-label="Edit ${esc(s.n)}">${dots}</button>`}</div>`;
+const favs=()=>fav.map(byId).filter(Boolean);
+const shown=()=>{const q=$('q').value.trim().toLowerCase(),A=all();if(q)return A.filter(s=>(s.n+' '+s.g).toLowerCase().includes(q));if(view=='Favourites')return favs();if(view=='Recent')return recent.map(byId).filter(Boolean);return view=='All'?genres().flatMap(g=>A.filter(s=>s.g==g)):A.filter(s=>s.g==view)};
 function draw(){const G=genres();if(!['All','Favourites','Recent',...G].includes(view))view='All';const q=$('q').value.trim(),L=shown();
 $('gs').innerHTML=['All','Favourites','Recent',...G].map(g=>`<button aria-pressed="${!q&&g==view}" data-g="${esc(g)}">${esc(g)}</button>`).join('');
-let h='',g0;for(const s of L){if(!q&&view=='All'&&s.g!=g0)h+=`<h2>${esc(g0=s.g)}</h2>`;h+=row(s,q||view=='Favourites'||view=='Recent')}
+let h='',g0;const F=favs();if(!q&&view=='All'&&F.length)h=`<h2>Favourites</h2><div class="big">${F.slice(0,TOP).map(s=>`<button data-big="${esc(s.id)}">${pic(s)}<span>${esc(s.n)}</span></button>`).join('')}</div>`;if(!q&&view=='Favourites'&&F.length>1)h=`<p class="tip">Drag the lines to change the order. The first ${TOP} are the big buttons on the All page.</p>`;for(const s of L){if(!q&&view=='All'&&s.g!=g0)h+=`<h2>${esc(g0=s.g)}</h2>`;h+=row(s,q||view=='Favourites'||view=='Recent',!q&&view=='Favourites')}
 $('ls').innerHTML=h||`<p class="msg">${q?`Nothing here matches “${esc(q)}”. Tap + to search thousands more stations.`:view=='Favourites'?'Tap the star beside a station and it will be kept here.':'Stations you play will show here.'}</p>`;ui()}
 function dial(){$('dl').innerHTML=queue.map(s=>`<button data-id="${esc(s.id)}" class="${cur?.id==s.id?'cur':''}">${esc(s.n)}</button>`).join('');const c=$('dl').querySelector('.cur');if(c)$('dl').scrollTo({left:c.offsetLeft-$('dl').clientWidth/2+48,behavior:'smooth'})}
-function ui(){$('go').innerHTML=`<svg viewBox="0 0 24 24"><path d="${want?'M7 5h4v14H7zm6 0h4v14h-4z':'M8 5l11 7-11 7z'}"/></svg>`;$('go').ariaLabel=want?'Pause':'Play';const f=cur&&fav.includes(cur.id);$('nf').innerHTML=star(f);$('nf').ariaPressed=!!f;document.querySelectorAll('#ls .r').forEach(r=>r.classList.toggle('cur',r.dataset.id==cur?.id));if('mediaSession'in navigator)navigator.mediaSession.playbackState=want?'playing':cur?'paused':'none'}
-const say=t=>$('st').textContent=t;
+function ui(){$('go').innerHTML=`<svg viewBox="0 0 24 24"><path d="${want?'M7 5h4v14H7zm6 0h4v14h-4z':'M8 5l11 7-11 7z'}"/></svg>`;$('go').ariaLabel=want?'Pause':'Play';const f=cur&&fav.includes(cur.id);$('nf').innerHTML=star(f);$('nf').ariaPressed=!!f;document.querySelectorAll('#ls .r').forEach(r=>r.classList.toggle('cur',r.dataset.id==cur?.id));document.querySelectorAll('[data-big]').forEach(b=>b.classList.toggle('cur',b.dataset.big==cur?.id));if('mediaSession'in navigator)navigator.mediaSession.playbackState=want?'playing':cur?'paused':'none'}
+let song='',songT,songFail=0;
+const say=(t,s)=>{$('st').textContent=t;$('st').classList.toggle('song',!!s)};
+const live=()=>song?say(song,1):say('Live · '+cur.g);
+// Song titles. Some networks have a public "now playing" address; most others put the title inside the stream itself.
+const get=async(u,o)=>{const r=await fetch(u,{signal:AbortSignal.timeout(9000),...o});if(!r.ok)throw Error(r.status);return r};
+const join2=(a,b)=>[a,b].filter(Boolean).join(' – ');
+const junk=t=>!t||/^181\.fm\b|promo|^unknown|this station will|^[-– ]*$/i.test(t);
+async function inStream(u){const c=new AbortController(),k=setTimeout(()=>c.abort(),9000);try{const r=await fetch(u,{headers:{'Icy-MetaData':'1'},signal:c.signal,cache:'no-store'}),rd=r.body.getReader(),d=new TextDecoder('latin1');let s='',m;
+while(!m&&s.length<200000){const x=await rd.read();if(x.done)break;s+=d.decode(x.value,{stream:true});m=s.match(/StreamTitle='([^\0]*?)';/)}
+if(!m)return'';const b=Uint8Array.from(m[1],c=>c.charCodeAt(0)&255);try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{return m[1]}}finally{clearTimeout(k);c.abort()}}
+async function title(u){let m;
+if(m=u.match(/streamtheworld\.com\/(?:.*\/)?([A-Z0-9_]+)(?:\.\w+)?(?:\?|$)/i)){const x=new DOMParser().parseFromString(await(await get('https://np.tritondigital.com/public/nowplaying?numberToFetch=1&eventType=track&mountName='+m[1])).text(),'text/xml'),i=x.querySelector('nowplaying-info'),p=n=>i?.querySelector(`[name="${n}"]`)?.textContent.trim();return i&&Date.now()/1000-i.getAttribute('timestamp')<900?join2(p('track_artist_name'),p('cue_title')):''}
+if(m=u.match(/^https:\/\/(?:stream\.laut\.fm\/([\w-]+)|([\w-]+)\.stream\.laut\.fm)/)){const x=await(await get(`https://api.laut.fm/station/${m[1]||m[2]}/current_song`)).json();return x.type=='song'?join2(x.artist?.name,x.title):''}
+if(m=u.match(/radio\.co\/(s\w+)\/listen/))return(await(await get(`https://public.radio.co/stations/${m[1]}/status`)).json()).current_track?.title||'';
+if(u.includes('kexp.')){const x=(await(await get('https://api.kexp.org/v2/plays/?limit=1')).json()).results[0];return x?.song?join2(x.artist,x.song):''}
+if(u.includes('ntslive.net/stream'))return(await(await get('https://www.nts.live/api/v2/live')).json()).results[0].now.broadcast_title||'';
+if(m=u.match(/^(https:\/\/[^/]+)\/listen\/([\w.-]+)\//))try{const x=(await(await get(`${m[1]}/api/nowplaying/${m[2]}`)).json()).now_playing.song;return join2(x.artist,x.title)||x.text}catch{}
+return/\.m3u8/.test(u)?null:inStream(u)}
+async function songs(){clearTimeout(songT);const c=cur;if(!want||!c)return;let t=null;try{t=await title(alt||c.u)}catch{}
+if(cur!=c||!want)return;if(t===null&&++songFail>1){song='';card();return}
+if(t!==null){songFail=0;t=t.replace(/\s+/g,' ').replace(/^ - | - $/g,'').trim().slice(0,140);if(junk(t)||slug(t)==c.id)t='';if(t!=song){song=t;if(!au.paused)live();card()}}
+clearTimeout(songT);songT=setTimeout(songs,document.hidden?120000:45000)}
+function card(){if(!('mediaSession'in navigator)||!cur)return;const l=cur.l||pics[cur.id];navigator.mediaSession.metadata=new MediaMetadata({title:song||cur.n,artist:song?cur.n:cur.g,album:'Tuner',artwork:[...(l?[{src:l}]:[]),{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&want&&songT&&songFail<2)songs()});
 function start(){clearTimeout(guard);say(tries?'Reconnecting…':'Tuning in…');au.volume=1;au.src=alt||cur.u;au.play().catch(e=>{if(e.name=='NotAllowedError'){want=false;say('Tap play to listen');ui()}});guard=setTimeout(retry,15000)}
 async function retry(){if(!want)return;clearTimeout(guard);const c=cur;tries++;if(!navigator.onLine)return say('No internet. Will reconnect.');
 if(tries==3&&!alt){say('Looking for another address…');try{const r=(await find(c.n)).find(x=>x.u!=c.u&&slug(x.n).startsWith(c.id));if(r)alt=r.u}catch{}if(cur!=c||!want)return}
 if(tries>5){want=false;au.removeAttribute('src');au.load();say('Not broadcasting just now. Try another.');return ui()}
 guard=setTimeout(start,Math.min(tries*1000,4000))}
-function tune(s,q){if(!s)return;cur=s;if(q)queue=q;want=true;tries=0;alt=null;$('nm').textContent=s.n;$('pic').innerHTML=pic(s);start();recent=[s.id,...recent.filter(x=>x!=s.id)].slice(0,20);save('recent',recent);save('last',s.id);dial();ui();
-if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:s.n,artist:s.g,album:'Tuner',artwork:[...(s.l||pics[s.id]?[{src:s.l||pics[s.id]}]:[]),{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}
-function pause(){want=false;clearTimeout(guard);au.pause();say('Paused');ui()}
+function tune(s,q){if(!s)return;cur=s;if(q)queue=q;want=true;tries=0;alt=null;clearTimeout(songT);songT=0;song='';songFail=0;$('nm').textContent=s.n;$('pic').innerHTML=pic(s);start();recent=[s.id,...recent.filter(x=>x!=s.id)].slice(0,20);save('recent',recent);save('last',s.id);dial();ui();card()}
+function pause(){want=false;clearTimeout(guard);clearTimeout(songT);songT=0;au.pause();say('Paused');ui()}
 function play(){if(!cur)return tune(shown()[0],shown());want=true;tries=0;start();ui()}
 function step(d){if(!queue.length)queue=shown();const i=queue.findIndex(s=>s.id==cur?.id);tune(queue[(i+d+queue.length)%queue.length])}
-au.onplaying=()=>{clearTimeout(guard);tries=0;want=true;say('Live · '+cur.g);ui()};
+au.onplaying=()=>{clearTimeout(guard);tries=0;want=true;live();ui();if(!songT&&songFail<2)songT=setTimeout(songs,800)};
 au.onwaiting=()=>{if(want){say('Buffering…');clearTimeout(guard);guard=setTimeout(retry,12000)}};
 au.onerror=()=>{if(want&&au.getAttribute('src'))retry()};au.onended=()=>want&&retry();
-au.onpause=()=>{if(want&&!au.ended&&!au.error){want=false;clearTimeout(guard);say('Paused');ui()}};
+au.onpause=()=>{if(want&&!au.ended&&!au.error){want=false;clearTimeout(guard);clearTimeout(songT);songT=0;say('Paused');ui()}};
 addEventListener('online',()=>want&&au.paused&&(tries=0,start()));
 if('mediaSession'in navigator)for(const[k,f]of Object.entries({play,pause,stop:pause,nexttrack:()=>step(1),previoustrack:()=>step(-1)}))try{navigator.mediaSession.setActionHandler(k,f)}catch{}
 function nap(){const l=sleepAt-Date.now(),on=sleepAt>0;$('sli').style.display=on?'none':'';$('slb').hidden=!on;if(!on)return;if(l<=0){sleepAt=0;pause();au.volume=1;say('Sleep timer finished');return nap()}$('slb').textContent=Math.ceil(l/60000)+' min';if(l<15000)au.volume=Math.max(0,l/15000)}
@@ -119,13 +150,25 @@ $('add').onclick=()=>{sheet(`<h2>Find more stations</h2><form id="ff"><input id=
 $('man').onclick=()=>addForm();$('ff').onsubmit=async e=>{e.preventDefault();const t=$('fq').value.trim();if(!t)return;$('fr').innerHTML='<p class="msg">Searching…</p>';let R;try{R=await find(t)}catch{R=null}if(!$('fr'))return;$('fr').innerHTML=!R?'<p class="msg">The directory did not answer. Check your connection and try again.</p>':R.length?R.map((x,i)=>`<div class="r"><button class="p" data-i="${i}">${pic({id:'',...x})}<span>${esc(x.n)}<small>${esc([x.c,x.t.split(',').slice(0,3).join(', ')].filter(Boolean).join(' · '))}</small></span></button><button class="ic" data-add="${i}" aria-label="Add ${esc(x.n)}"><svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg></button></div>`).join(''):'<p class="msg">No match. Try a shorter name.</p>';
 $('fr').onclick=e=>{const a=e.target.closest('[data-add]'),p=e.target.closest('[data-i]');if(a)addForm(R[a.dataset.add]);else if(p){const x=R[p.dataset.i];tune({id:'try',n:x.n,g:'Preview',u:x.u,l:x.l})}}}};
 $('sl').onclick=()=>{sheet(`<h2>Sleep timer</h2><p>Fades out and stops after:</p>${[15,30,45,60,90].map(m=>`<button class="b" data-m="${m}">${m} minutes</button>`).join('')}${sleepAt?'<button class="b k" data-m="0">Turn timer off</button>':''}`);dg.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{sleepAt=+b.dataset.m?Date.now()+b.dataset.m*60000:0;nap();dg.close()})};
-$('inf').onclick=()=>{sheet(`<h2>Help</h2><h3>Bluetooth speaker</h3><p>Pair the speaker in your phone’s Bluetooth settings. Sound goes to it automatically, and its play and skip buttons work here too.</p><h3>Add to home screen</h3><p>If you opened this from a link in another app, tap ⋮ and choose Open in Chrome first. Then tap the orange Install button, or ⋮ and Add to Home screen.</p><h3>Your list</h3><p>${all().length} stations. Tap the pencil beside one to change its genre or remove it.</p><button class="b" id="ck">Check every station works</button><p id="cr" role="status"></p>${hid.length||Object.keys(moved).length?'<button class="b" id="rs">Restore original stations and genres</button>':''}`);
+$('inf').onclick=()=>{sheet(`<h2>Help</h2><h3>Bluetooth speaker</h3><p>Pair the speaker in your phone’s Bluetooth settings. Sound goes to it automatically, and its play and skip buttons work here too.</p><h3>Add to home screen</h3><p>If you opened this from a link in another app, tap ⋮ and choose Open in Chrome first. Then tap the orange Install button, or ⋮ and Add to Home screen.</p><h3>Your list</h3><p>${all().length} stations. Tap the pencil beside one to change its genre or remove it.</p><h3>Backup</h3><p>Your favourites, genre changes and added stations are only kept on this phone. Save a backup to keep them safe or move them to another device.</p><button class="b k" id="bk">Save a backup file</button><button class="b" id="bl">Restore from a backup</button><input id="bf" type="file" hidden><p id="bm" role="status" style="margin-top:10px"></p><h3>Stations</h3><button class="b" id="ck">Check every station works</button><p id="cr" role="status"></p>${hid.length||Object.keys(moved).length?'<button class="b" id="rs">Restore original stations and genres</button>':''}`);
+$('bk').onclick=()=>{const d=new Date(),n=`tuner-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,0)}-${String(d.getDate()).padStart(2,0)}.json`,a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'tuner',version:1,saved:d.toISOString(),fav,mine,moved,hidden:hid,recent},null,1)],{type:'application/json'}));a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);$('bm').textContent=`${n} is in your Downloads folder. Copy it to Google Drive or email it to yourself, so it isn’t only on this phone.`};
+$('bl').onclick=()=>$('bf').click();
+$('bf').onchange=async()=>{const f=$('bf').files[0];if(!f)return;let b;try{b=JSON.parse(await f.text());if(b.app!='tuner'||!Array.isArray(b.fav))throw 0}catch{$('bf').value='';return $('bm').textContent='That isn’t a Tuner backup. Look for a file starting tuner-backup in Downloads.'}
+const strs=a=>Array.isArray(a)?[...new Set(a.filter(x=>typeof x=='string'))]:[],M=(Array.isArray(b.mine)?b.mine:[]).filter(s=>s&&[s.id,s.n,s.g,s.u].every(x=>typeof x=='string')&&s.u.startsWith('https://')).map(({id,n,g,u,l})=>({id,n,g,u,l:typeof l=='string'?l:''})),V=Object.fromEntries(Object.entries(b.moved||{}).filter(x=>typeof x[1]=='string')),F=strs(b.fav);
+sheet(`<h2>Restore this backup?</h2><p>Saved ${esc(new Date(b.saved).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))}. It holds ${F.length} favourites, ${M.length} stations you added and ${Object.keys(V).length} genre changes.</p><p>It will replace the ${fav.length} favourites and other changes on this phone now.</p><button class="b k" id="yes">Replace with this backup</button>`);
+$('yes').onclick=()=>{fav=F;mine=M;moved=V;hid=strs(b.hidden);recent=strs(b.recent);for(const[k,v]of Object.entries({fav,mine,moved,hidden:hid,recent}))save(k,v);dg.close();view='All';save('view',view);$('q').value='';draw();$('ls').scrollTop=0}};
 if($('rs'))$('rs').onclick=()=>{hid=[];moved={};save('hidden',hid);save('moved',moved);dg.close();draw()};
 $('ck').onclick=async()=>{$('ck').disabled=true;const J=all(),T=J.length,bad=[];let n=0;const t=u=>new Promise(r=>{const a=new Audio(),f=x=>{clearTimeout(k);a.oncanplay=a.onerror=null;a.removeAttribute('src');a.load();r(x)},k=setTimeout(()=>f(0),12000);a.muted=true;a.preload='auto';a.oncanplay=()=>f(1);a.onerror=()=>f(0);a.src=u});
 await Promise.all([1,2,3,4,5,6].map(async()=>{let s;while(s=J.shift()){if(!await t(s.u)&&!await t(s.u))bad.push(s.n);n++;if($('cr'))$('cr').textContent=`Checked ${n} of ${T}`}}));if($('cr'))$('cr').textContent=`${T-bad.length} of ${T} working.`+(bad.length?' No answer from: '+bad.join(', '):'')}};
-const flip=id=>{if(!byId(id))return;fav=fav.includes(id)?fav.filter(x=>x!=id):[...fav,id];save('fav',fav);const y=$('ls').scrollTop;draw();$('ls').scrollTop=y};
+const flip=id=>{if(!byId(id))return;fav=fav.includes(id)?fav.filter(x=>x!=id):[...fav,id];save('fav',fav);navigator.storage?.persist?.().catch(()=>{});const y=$('ls').scrollTop;draw();$('ls').scrollTop=y};
 $('gs').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.g;$('q').value='';save('view',view);const x=$('gs').scrollLeft;draw();$('gs').scrollLeft=x;$('ls').scrollTop=0};
-$('ls').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const s=byId(b.closest('.r').dataset.id);if(b.dataset.a=='play')tune(s,shown());else if(b.dataset.a=='fav')flip(s.id);else edit(s)};
+$('ls').onclick=e=>{const g=e.target.closest('[data-big]');if(g)return tune(byId(g.dataset.big),favs());const b=e.target.closest('[data-a]');if(!b||b.dataset.a=='grip')return;const s=byId(b.closest('.r').dataset.id);if(b.dataset.a=='play')tune(s,shown());else if(b.dataset.a=='fav')flip(s.id);else edit(s)};
+const order=()=>{const n=[...$('ls').querySelectorAll('.r')].map(r=>r.dataset.id);fav=[...n,...fav.filter(x=>!n.includes(x))];save('fav',fav)};
+$('ls').addEventListener('pointerdown',e=>{const g=e.target.closest('.grip');if(!g||e.button)return;e.preventDefault();const ls=$('ls'),R=g.closest('.r');let y=e.clientY,raf;R.classList.add('drag');
+const place=()=>{const b=ls.getBoundingClientRect();if(y<b.top+50)ls.scrollTop-=8;if(y>b.bottom-50)ls.scrollTop+=8;for(const o of ls.querySelectorAll('.r')){if(o==R)continue;const q=o.getBoundingClientRect(),mid=q.top+q.height/2,after=R.compareDocumentPosition(o)&4;if(after&&y>mid)o.after(R);else if(!after&&y<mid){o.before(R);break}}raf=requestAnimationFrame(place)};
+const mv=e=>y=e.clientY,up=()=>{cancelAnimationFrame(raf);removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);R.classList.remove('drag');order()};
+addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);place()});
+$('ls').addEventListener('keydown',e=>{const g=e.target.closest('.grip');if(!g||!/^Arrow(Up|Down)$/.test(e.key))return;e.preventDefault();const R=g.closest('.r'),o=e.key=='ArrowUp'?R.previousElementSibling:R.nextElementSibling;if(!o?.matches('.r'))return;e.key=='ArrowUp'?o.before(R):o.after(R);order();g.focus()});
 $('dl').onclick=e=>{const b=e.target.closest('button');if(b)tune(queue.find(s=>s.id==b.dataset.id))};
 $('q').oninput=()=>{draw();$('ls').scrollTop=0};$('nf').onclick=()=>cur&&flip(cur.id);
 $('go').onclick=()=>want?pause():play();$('nx').onclick=()=>step(1);$('pv').onclick=()=>step(-1);

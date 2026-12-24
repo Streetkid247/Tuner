@@ -160,13 +160,51 @@ Rock Antenne Classic|https://stream.rockantenne.de/classic-perlen/stream/mp3
 Rock Antenne Heavy Metal|https://stream.rockantenne.de/heavy-metal/stream/aacp
 Rock Antenne|https://stream.rockantenne.de/rockantenne/stream/mp3
 Virgin Radio Rock 70|https://icy.unitedradio.it/VirginRock70.mp3
+#House
+1BTN Brighton|https://edge.clrmedia.co.uk/obfm_mp3
+Afro House|https://0nlineradio.radioho.st/technolovers-afro-house
+Chillhouse Live|https://stream.chillhouse-live.com/live
+Deep House Radio|https://home.radionrg.com/hls/deephouse/live.m3u8
+Deep Mix Radio|https://stream-new.deepmix.net/deep-mix-radio-320.mp3
+FG Defected|https://stream.rcs.revma.com/423ppf862quvv.mp3
+Graba Radio Ibiza|https://radio.grabamusic.com/gmr-hd
+House Nation UK|https://streaming.radio.co/s06bd9d805/listen
+Ibiza X Radio|https://stream.radiojar.com/p1f2vpv37reuv
+Ibiza.fm|https://streaming.radiostreamlive.com/ibizafm
+NTS 4 To The Floor|https://stream-mixtape-geo.ntslive.net/mixtape5
+Pescobar Radio|https://listen.radioking.com/radio/701141/stream/766385
+PlayFM Dublin|https://stream.playfmdublin.com/radio192.mp3
+RauteMusik House|https://house-high.rautemusik.fm/
+Technolovers Deep House|https://stream.technolovers.fm/deep-house
+Technolovers Electro House|https://stream.technolovers.fm/electro-house
+Technolovers Melodic House|https://stream.technolovers.fm/melodic-house-techno
+United Music Progressive House|https://icy.unitedradio.it/um067.mp3
+We Get Lifted Radio|https://s3.radio.co/sa80d22794/listen
+#Techno
+1000 Techno|https://1000techno.stream.laut.fm/1000techno
+Dub Ninja|https://dub.ninja/live.mp3
+EILO Hard Techno|https://eilo.org/streamer.php?ch=hard
+FG Mix Melodic|https://stream.rcs.revma.com/h0n0zbh1t7uvv
+FG Underground|https://radiofg.impek.com/ufg.mp3
+FluxFM Techno Underground|https://fluxmusic.api.radiosphere.io/channels/techno-underground/stream.mp3?quality=1
+Hypertechno|https://0nlineradio.radioho.st/technolovers-hypertechno
+NTS Labyrinth|https://stream-mixtape-geo.ntslive.net/mixtape31
+RauteMusik Techno|https://streams.rautemusik.fm/techno/mp3-192
+re:union Radio|https://radio.reunion-radio.com/listen/reunion_radio/radio.mp3
+Remember VIP Techno|https://stream-153.zeno.fm/xilwjn4t17qvv
+ROminimal Radio|https://r4.rominimal.club/listen/rominimal.club/radio2.m4a
+TechnoBase.FM|https://listener3.mp3.tb-group.fm/tb.mp3
+Technolovers Minimal|https://stream.technolovers.fm/minimal
+Technolovers Rave|https://stream.technolovers.fm/technolovers-rave/mp3-192
+Technolovers Techno|https://stream.technolovers.fm/techno
+The Void|https://thevoidrad.io/stream320
+Trancetechnic Radio|https://s11.ssl-stream.com/ssl/trancete?mp=/stream
+UZIC Techno Minimal|https://uzic.ice.infomaniak.ch/uzic-128.aac
 #Dance & electronic
 Afterhours FM|https://us.ah.fm/live
 Capital Dance|https://icecast.thisisdax.com/CapitalDanceMP3
 Dance Wave Radio|https://stream.laut.fm/dance-wave-radio
-Deep House Radio|https://home.radionrg.com/hls/deephouse/live.m3u8
 Heart Dance|GHeartDanceMP3
-House Nation UK|https://streaming.radio.co/s06bd9d805/listen
 KISS Xtra|https://live-bauerkiss.sharp-stream.com/kissfresh.mp3?direct=true&aw_0_1st.skey=1602676850
 KISSTORY|https://live-bauerkiss.sharp-stream.com/kisstory.mp3?direct=true&aw_0_1st.skey=1602676850
 Kool FM|https://admin.stream.rinse.fm/proxy/kool/stream
@@ -174,7 +212,6 @@ Mixadance FM|https://stream.mixadance.fm/mixadance
 Nightride FM|https://stream.nightride.fm/nightride.mp3
 Radio FG|https://radiofg.impek.com/fg
 Rinse FM|https://admin.stream.rinse.fm/proxy/rinse_uk/stream
-Technolovers Melodic House|https://stream.technolovers.fm/melodic-house-techno
 #Chill & ambient
 181.fm The Breeze|E181-breeze
 Ambient Sleeping Pill|https://radio.stereoscenic.com/asp-h
