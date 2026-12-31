@@ -11,6 +11,10 @@ Internet radio for your phone: 265 stations by genre, with favourites, search, a
 
 Where a station allows it, the app reads the stream itself, keeps the last half hour in memory for rewind, and saves recordings in the browser's storage on the phone. Other stations use the browser's ordinary player and can only be heard live.
 
+## Sideways layout
+
+With the phone held sideways, the stations are on the left and the player is on the right.
+
 ## Files
 
 - `stations.js` – the station list, one `Name|address` per line under a `#Genre` heading
